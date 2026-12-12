@@ -71,6 +71,11 @@ for i,lang in enumerate(langs):
         data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'Aymenbarbouch@pm.me','address':{'@type':'PostalAddress','addressLocality':'Bizerte','addressCountry':'TN'}}
         heading=escape((title+' · ' if k else '')+'BARBOUCH | '+c[7])
         dest.write_text(f'''<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{heading}</title><meta name="description" content="{escape(desc[:190])}">{seo}<link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}bee.webp"><script type="application/ld+json">{json.dumps(data)}</script>
-<header><a class="brand" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>CABINET D’AVOCATS · LAW FIRM · 律师事务所</small></span></a><nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main><footer>{link(1,'BARBOUCH · '+c[11])}{contacts}</footer></html>''')
+<body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="bee-background" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 0 0 0 -0.7" result="mark"/>
+<feFlood flood-color="#1E414D" result="petrol"/>
+<feComposite in="mark" in2="petrol" operator="over"/>
+</filter></defs></svg><header><a class="brand" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>CABINET D’AVOCATS · LAW FIRM · 律师事务所</small></span></a><nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main><footer>{link(1,'BARBOUCH · '+c[11])}{contacts}</footer></html>''')
 (out/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+base+'sitemap.xml' if base else 'Disallow: /'))
 if base:(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
