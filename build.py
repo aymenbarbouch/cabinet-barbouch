@@ -1,0 +1,76 @@
+from pathlib import Path
+import json, shutil, sys
+from html import escape
+from urllib.parse import quote
+def read(name):
+    return [line.split('|') for line in Path(name+'.txt').read_text().splitlines()]
+copy=read('copy')
+rows=read('practice')
+assert len(rows)==50 and all(len(r)==3 for r in copy+rows)
+langs=['fr','en','zh-Hans']
+paths=['fr','en','zh']
+base=sys.argv[1].rstrip('/')+'/' if len(sys.argv)>1 else ''
+assert not base or base.startswith('https://')
+out=Path('dist' if not base else 'release')
+out.mkdir(exist_ok=True)
+for f in ['style.css','bee.webp','gallery.webp']:shutil.copy(f,out)
+news=[json.loads(p.read_text()) for p in sorted(Path('news').glob('*.json'),reverse=True)]
+news=[n for n in news if n.get('approved') is True]
+def path(i,k):
+    if k==0:return ['index.html','en/index.html','zh/index.html'][i]
+    name=([['','cabinet','expertises','actualites','contact'],['','firm','practice','updates','contact'],['','关于我们','业务领域','法律动态','联系']][i][k] if k<5 else rows[(k-5)*5][i] if k<15 else news[k-15]['slug'])
+    return paths[i]+'/'+name+'.html'
+def url(i,k):
+    return base+quote(path(i,k).removesuffix('index.html'))
+urls=[]
+for i,lang in enumerate(langs):
+    c=[row[i] for row in copy]
+    t=c[:5]+[r[i] for r in rows[1::5]]+[n[lang][0] for n in news]
+    for k,title in enumerate(t):
+        dest=out/path(i,k)
+        dest.parent.mkdir(exist_ok=True)
+        pre='' if i==k==0 else '../'
+        def link(j,label='',cls=''):
+            return f'<a class="{cls}" href="{pre}{path(i,j)}">'+(label or t[j])+'</a>'
+        def btn(j=4):return link(j,c[9] if j==4 else t[j],'btn')
+        nav=''.join(link(j) for j in range(1,5))
+        switch=''.join(f'<a lang="{langs[j]}" href="{pre}{path(j,k)}" '+('aria-current="page"' if i==j else '')+'>'+s+'</a>' for j,s in enumerate(['FR','EN','中文']))
+        grid='<div class="grid">'+''.join(link(j,f'<em>{j-4:02}</em>'+t[j],'row') for j in range(5,15))+'</div>'
+        contacts='<a href="mailto:Aymenbarbouch@pm.me">Aymenbarbouch@pm.me</a><a href="tel:+21696466606">+216 96 466 606</a><a href="https://wa.me/21629321652">WhatsApp +216 29 321 652</a>'
+        desc=c[8]
+        body=''
+        if k==0:
+            body=f'<div class="hero"><div><span class="tag">{c[7]}</span><h1>{c[5]}</h1><p>{desc}</p>{btn()}</div><img src="gallery.webp" alt="{c[15]}"></div><section><h2>{c[17]}</h2>{grid}</section>'.replace('src="gallery','src="'+pre+'gallery')
+        else:
+            if k==1:
+                desc=c[6]
+                body='<article><p>'+desc+'</p></article>'+btn(2)
+            if k==2:
+                desc=', '.join(t[5:15])
+                body=grid
+            if k==3:
+                desc=c[12]
+                body=f'<p>{desc}</p>'+''.join(link(j,t[j],'row') for j in range(15,len(t)))
+                if not news and not base:body+=f'<aside>{c[14]}<h3>{c[13]}</h3></aside>'
+            if k==4:
+                desc=c[10]
+                body=f'<h3>{c[11]}</h3><p>{desc}</p><aside>'+contacts.replace('</a>','</a><br>')+'</aside>'
+            if 5<=k<15:
+                a,b,d=[r[i] for r in rows[(k-5)*5+2:(k-5)*5+5]]
+                desc=a+'. '+b
+                body=f'<article><h3>{a}</h3><p>{b}</p></article><aside><strong>{c[16]}</strong><p>{d}</p></aside>'+btn()
+            if k>=15:
+                n=news[k-15]
+                desc=n[lang][1]
+                body='<article>'+''.join('<p>'+escape(x)+'</p>' for x in n[lang][1:])+f'</article><a href="{escape(n["source"])}">JORT · {n["date"]} ↗</a>'
+            body='<section><span class="tag">'+(link(2) if 5<=k<15 else link(0,c[7]))+'</span><h1>'+escape(title)+'</h1>'+body+'</section>'
+        seo='<meta name="robots" content="noindex,nofollow">'
+        if base:
+            urls.append(url(i,k))
+            seo=f'<link rel="canonical" href="{url(i,k)}">'+''.join(f'<link rel="alternate" hreflang="{l}" href="{url(j%3,k)}">' for j,l in enumerate(langs+['x-default']))
+        data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'Aymenbarbouch@pm.me','address':{'@type':'PostalAddress','addressLocality':'Bizerte','addressCountry':'TN'}}
+        heading=escape((title+' · ' if k else '')+'BARBOUCH | '+c[7])
+        dest.write_text(f'''<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{heading}</title><meta name="description" content="{escape(desc[:190])}">{seo}<link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}bee.webp"><script type="application/ld+json">{json.dumps(data)}</script>
+<header><a class="brand" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>CABINET D’AVOCATS · LAW FIRM · 律师事务所</small></span></a><nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main><footer>{link(1,'BARBOUCH · '+c[11])}{contacts}</footer></html>''')
+(out/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+base+'sitemap.xml' if base else 'Disallow: /'))
+if base:(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')

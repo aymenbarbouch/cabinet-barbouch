@@ -1,0 +1,50 @@
+societes|corporate|公司法
+Droit des sociétés|Corporate law|公司法
+Constitution, gouvernance, cessions et scissions|Incorporation, corporate governance, share transfers and demergers|公司设立、治理、股权转让与分立
+Lors de l’entrée d’un associé, notre équipe examine la répartition des droits de vote, les décisions soumises à agrément et les conditions de sortie. Nous confrontons le projet de pacte aux statuts.|When a new shareholder joins, we review voting rights, matters requiring approval and exit arrangements. We check the proposed shareholders’ agreement against the articles of association.|新股东加入时，我们审查表决权分配、须经批准的事项及退出安排，并核对股东协议草案与公司章程是否一致。
+Statuts à jour, répartition du capital et projet d’accord.|Current articles of association, ownership structure and draft agreement.|现行公司章程、股权结构及协议草案。
+affaires|commercial|商法
+Droit des affaires|Commercial law|商法
+Contrats commerciaux et relations de distribution|Commercial contracts and distribution arrangements|商事合同与经销关系
+Avant la signature d’un contrat de distribution, nous examinons le territoire, l’exclusivité et les objectifs de vente. Nous négocions les conditions de rupture et le sort des stocks.|Before a distribution agreement is signed, we review territorial rights, exclusivity and sales targets. We negotiate termination terms and arrangements for remaining stock.|签订经销协议前，我们审查经销区域、独家经销权及销售目标，并就合同解除条件和剩余库存的处理进行谈判。
+Projet de contrat, conditions générales et échanges sur les prix.|Draft contract, standard terms and pricing correspondence.|合同草案、通用条款及有关定价的往来函件。
+investissements|investment|投资
+Investissements nationaux et internationaux|Domestic and foreign investment|境内投资与外商投资
+Implantation et prise de participation en Tunisie|Establishing a business or acquiring an equity stake in Tunisia|在突尼斯设立企业或收购股权
+Acquisition de titres ou augmentation de capital ? Notre équipe compare les deux opérations au regard des besoins de financement du projet. Nous étudions les autorisations sectorielles, les règles de change et les conditions de transfert des dividendes.|Should an investor buy existing shares or subscribe for new ones? We compare both options against the project’s funding needs and examine sector approvals, foreign exchange controls and dividend repatriation.|应当受让现有股权还是认购新增资本？我们根据项目的融资需求比较两种方案，并研究行业审批、外汇管理和股息汇出条件。
+Activité envisagée, résidence des investisseurs et plan de financement.|Proposed activity, investors’ places of residence and funding plan.|拟开展的业务、投资者的居民身份及融资计划。
+fiscal|tax|税法
+Droit fiscal|Tax law|税法
+Fiscalité des opérations et contentieux fiscal|Transaction tax and tax disputes|交易税务与税务争议
+Nous étudions les incidences fiscales d’une opération avant sa signature. En cas de contrôle, notre équipe rapproche les rectifications proposées des déclarations et des pièces comptables pour préparer une réponse motivée.|We assess tax implications before a transaction is signed. During a tax audit, we compare proposed adjustments with returns and accounting records to prepare a reasoned response.|交易签署前，我们评估相关税务影响。税务稽查期间，我们将拟议调整与纳税申报表及会计凭证逐项核对，协助客户提出有依据的答复。
+Notifications reçues, dates de réception et déclarations concernées.|Notices, dates of receipt and relevant tax returns.|收到的通知、签收日期及相关纳税申报表。
+bancaire|banking|银行法
+Droit bancaire|Banking law|银行法
+Financements et garanties|Finance and security arrangements|融资与担保
+Nous examinons les conditions de mise à disposition des fonds et les cas d’exigibilité anticipée. Pour une caution, nous analysons le plafond, la durée et les modalités de mise en jeu de son engagement.|We review drawdown conditions and acceleration clauses. For guarantors, we assess the cap, duration and circumstances in which the guarantee may be called.|我们审查提款条件和贷款提前到期条款，并为保证人分析保证责任的限额、保证期间及债权人要求其承担责任的条件。
+Convention de crédit, échéancier et actes de garantie.|Facility agreement, repayment schedule and security documents.|授信协议、还款计划及担保文件。
+immobilier|real-estate|房地产
+Droit immobilier|Real estate law|房地产法
+Acquisitions et titres fonciers|Property purchases and registered title|不动产购置与产权登记
+Avant une acquisition, nous comparons la désignation du bien dans le contrat avec le titre foncier et les plans. Pour un lot issu d’un titre commun, nous examinons les démarches en vue d’un titre individuel.|Before a purchase, we check the property description against the land register and plans. Where several plots share a single title, we examine how to obtain separate registration.|购置不动产前，我们核对合同中的不动产描述与土地登记资料及图纸。若多个地块共用一份产权登记，我们会研究如何办理单独登记。
+Promesse de vente, références du titre et plans disponibles.|Preliminary sale agreement, title references and available plans.|买卖预约合同、产权登记编号及现有图纸。
+travail|employment|劳动法
+Droit du travail|Employment law|劳动法
+Relations de travail et rupture du contrat|Employment relationships and termination|劳动关系与劳动合同解除
+Nous accompagnons employeurs et salariés dans la négociation des contrats. Lors d’un différend, notre équipe reconstitue la chronologie des faits et examine les motifs invoqués et les possibilités de règlement amiable.|We advise employers and employees on contract negotiations. In a dispute, we establish the sequence of events, assess the grounds relied on and explore settlement options.|我们为雇主和劳动者提供劳动合同谈判支持。发生争议时，我们梳理事件经过，审查双方提出的理由并探讨和解方案。
+Contrat, avenants, bulletins de paie et courriers datés.|Contract, amendments, payslips and dated correspondence.|劳动合同、补充协议、工资单及注明日期的往来函件。
+penal-affaires|business-crime|经济犯罪
+Droit pénal des affaires|Business crime|商事刑事法律业务
+Responsabilité des dirigeants et défense pénale|Directors’ liability and criminal defence|管理人员责任与刑事辩护
+Notre équipe distingue le rôle des dirigeants, des associés et des salariés dans les opérations examinées. Nous analysons les délégations de pouvoirs et les circuits de validation pour préparer la défense.|We examine the respective roles of directors, shareholders and employees in the transactions under scrutiny. We review delegated authority and approval records when preparing the defence.|我们区分管理人员、股东和员工在涉案交易中的具体作用，审查授权文件及审批流程，为刑事辩护作准备。
+Nature de la convocation, date prévue et fonctions exercées.|Type of summons, scheduled date and role held.|传唤事由、指定日期及所任职务。
+civil|civil|民法
+Droit civil|Civil law|民法
+Obligations et responsabilité civile|Obligations and civil liability|债法与民事责任
+En cas d’inexécution, nous identifions les obligations en cause, les preuves disponibles et les préjudices allégués. Nous préparons la mise en demeure ou la réponse à une réclamation.|Where a party fails to perform, we identify the obligations at issue, available evidence and alleged losses. We draft formal notices or responses to claims.|发生不履行义务的情形时，我们厘清相关义务、现有证据和当事人主张的损失，并起草正式催告函或索赔答复。
+Accord initial, justificatifs de paiement et éléments de chiffrage du préjudice.|Original agreement, proof of payment and records supporting the loss calculation.|原始协议、付款凭证及损失计算依据。
+contentieux-arbitrage|litigation-arbitration|诉讼仲裁
+Contentieux et arbitrage|Litigation and arbitration|诉讼与仲裁
+Stratégie procédurale et règlement des différends|Procedural strategy and dispute resolution|程序策略与争议解决
+Nous examinons la clause de règlement des différends, les délais et les preuves à préserver. Notre équipe évalue avec le client les perspectives de négociation, de procédure judiciaire ou d’arbitrage et les conditions d’exécution de la décision.|We review the dispute resolution clause, time limits and evidence to preserve. Together with the client, we assess negotiation, litigation and arbitration options and consider how a judgment or award could be enforced.|我们审查争议解决条款、相关期限及需要保全的证据，与客户共同评估谈判、诉讼或仲裁方案，并研究判决或仲裁裁决的执行条件。
+Contrat signé, actes de procédure et calendrier des échéances.|Signed contract, procedural documents and upcoming deadlines.|已签署的合同、程序文书及期限清单。
