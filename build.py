@@ -15,7 +15,7 @@ out=Path('dist' if not base else 'release')
 out.mkdir(exist_ok=True)
 for f in ['style.css','bee.webp','gallery.webp']:shutil.copy(f,out)
 news=[json.loads(p.read_text()) for p in sorted(Path('news').glob('*.json'),reverse=True)]
-news=[n for n in news if n.get('approved') is True]
+news=[n for n in news if n.get('approved') is True or (not base and n.get('approved') is False)]
 def path(i,k):
     if k==0:return ['index.html','en/index.html','zh/index.html'][i]
     name=([['','cabinet','expertises','actualites','contact'],['','firm','practice','updates','contact'],['','关于我们','业务领域','法律动态','联系']][i][k] if k<5 else rows[(k-5)*5][i] if k<15 else news[k-15]['slug'])
@@ -62,7 +62,16 @@ for i,lang in enumerate(langs):
             if k>=15:
                 n=news[k-15]
                 desc=n[lang][1]
-                body='<article>'+''.join('<p>'+escape(x)+'</p>' for x in n[lang][1:])+f'</article><a href="{escape(n["source"])}">JORT · {n["date"]} ↗</a>'
+                draft=['Brouillon','Draft','草稿'][i] if not n['approved'] else ''
+                body='<article>'+''.join('<'+tag+'>'+escape(x)+'</'+tag+'>' for tag,x in zip(['p','h3','p','h3','p','p']  + ['p']*len(n[lang]) if n.get('note') else ['p']*len(n[lang]),n[lang][1:]))+'</article>'
+                body+=f'<aside><a href="{escape(n["source"])}">JORT · {n["date"]} ↗</a>'
+                if n.get('note'):
+                    label=['Note commune','Tax circular','税务通函'][i]
+                    body+=f' · <a href="{escape(n["note"])}">{label} 12/2024 ↗</a>'
+                body+='</aside>'
+                
+
+            if k>=15 and draft: title=draft+' · '+title
             body='<section><span class="tag">'+(link(2) if 5<=k<15 else link(0,c[7]))+'</span><h1>'+escape(title)+'</h1>'+body+'</section>'
         seo='<meta name="robots" content="noindex,nofollow">'
         if base:
