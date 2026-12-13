@@ -69,11 +69,14 @@ for i,lang in enumerate(langs):
                     label=['Note commune','Tax circular','税务通函'][i]
                     body+=f' · <a href="{escape(n["note"])}">{label} 12/2024 ↗</a>'
                 body+='</aside>'
-                body+=btn()
+                if n.get('published'):
+                    body=f'<time datetime="{escape(n["published"])}">{escape(n["dates"][i])}</time>'+body
+                    body=body.replace('JORT · '+n['date'],escape(n['references'][i]))
+                body+=link(4,escape(n['contact'][i]),'btn') if n.get('contact') else btn()
                 
 
             if k>=15 and draft: title=draft+' · '+title
-            body='<section><span class="tag">'+(link(2) if 5<=k<15 else link(0,c[7]))+'</span><h1>'+escape(title)+'</h1>'+body+'</section>'
+            body='<section><span class="tag">'+(link(3) if k>=15 else link(2) if 5<=k<15 else link(0,c[7]))+'</span><h1>'+escape(title)+'</h1>'+body+'</section>'
         seo='<meta name="robots" content="noindex,nofollow">'
         if base:
             urls.append(url(i,k))
