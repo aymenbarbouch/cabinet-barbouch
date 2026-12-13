@@ -1,7 +1,27 @@
 {
- "slug":"rne-2027","approved":false,"date":"2026-12-11",
- "source":"https://jort.tn/view/journal-officiel/ar/2026/118/loi-2026-22/",
- "fr":["Loi de finances 2027 en Tunisie — Six mois pour régulariser sa situation au RNE","Une société a fait approuver ses comptes de 2025 en assemblée générale. Son gérant retrouve le procès-verbal, mais aucune trace du dépôt des états financiers au Registre national des entreprises (RNE). Peut-elle encore les déposer sans payer de pénalités ?","Oui, si le dépôt était exigible au plus tard le 31 décembre 2026 et si la société remplit les conditions de l’article 84 de la loi de finances pour 2027. Elle a jusqu’au 30 juin 2027 pour régulariser sa situation. Les droits de dépôt restent dus. Les pénalités déjà réglées avant l’entrée en vigueur de la loi ne sont pas remboursées.","Un extrait récent du RNE peut afficher le bon siège social et le nom du gérant sans répondre à la question du dépôt des comptes. Notre conseil aux dirigeants est de rapprocher chaque procès-verbal d’approbation des comptes du récépissé de dépôt correspondant. À cette occasion, vérifiez aussi que la déclaration du bénéficiaire effectif est à jour."],
- "en":["Tunisia’s Finance Act 2027 — Six months to bring business register filings up to date","A company’s shareholders approved its 2025 accounts. The manager has the minutes of the meeting but can find no evidence that the financial statements were filed with Tunisia’s National Register of Enterprises (RNE). Can the company still file without a late penalty?","Yes, provided the filing was due on or before 31 December 2026 and the company meets the requirements of Article 84 of the Finance Act 2027. The deadline to bring the filings up to date is 30 June 2027. Filing fees remain payable. Penalties paid before the Act took effect are non-refundable.","A current register extract may correctly identify the registered office and the manager while leaving the filing question unanswered. We recommend matching the minutes approving each year’s accounts with the corresponding filing receipt. Check that the beneficial ownership declaration is up to date as well."],
- "zh-Hans":["突尼斯《2027年财政法》为企业补办登记手续提供六个月宽限期","某公司股东会已批准2025年度财务报表。公司经理找到了会议记录，却找不到向突尼斯国家企业登记机构（RNE）提交报表的凭证。现在补交，还能免缴逾期罚款吗？","可以，前提是报送期限在2026年12月31日或之前届满，且公司符合《2027年财政法》第84条规定的条件。公司最迟应于2027年6月30日办妥补正手续。原应缴纳的登记费用仍须支付。该法生效前已缴纳的逾期罚款不予退还。","即使最新的企业登记摘录准确列出了公司注册地址和经理姓名，也未必能据此确认财务报表是否已提交。我们建议企业负责人将各年度批准财务报表的会议记录与相应的报送回执逐一核对，同时确认受益所有人申报信息是否已更新。"]
+  "slug": "rne-2027",
+  "approved": false,
+  "date": "2026-12-11",
+  "source": "https://jort.tn/view/journal-officiel/ar/2026/118/loi-2026-22/",
+  "fr": [
+    "Six mois pour régulariser les dépôts en retard au RNE en Tunisie",
+    "En classant les documents de sa société, un gérant retrouve le procès-verbal de l’assemblée qui a approuvé les comptes de 2025. Il cherche le récépissé de dépôt des états financiers au Registre national des entreprises (RNE). Impossible de remettre la main dessus.",
+    "Le procès-verbal prouve que les associés ont approuvé les comptes. Avant de déposer à nouveau les mêmes documents, notre équipe recommande de vérifier auprès du registre si le dépôt a déjà été effectué.",
+    "Si le dépôt a été omis, l’article 84 de la loi de finances pour 2027 permet, sous conditions, de régulariser la situation sans payer les pénalités de retard. La mesure concerne les formalités dont le délai a expiré au plus tard le 31 décembre 2026. Elle couvre aussi la mise à jour des actes et la déclaration du bénéficiaire effectif.",
+    "Les entreprises concernées ont du 1er janvier au 30 juin 2027 pour accomplir les formalités en retard. Les droits restent dus. Les pénalités payées avant l’entrée en vigueur de la loi ne sont pas remboursées."
+  ],
+  "en": [
+    "Six months to bring overdue filings up to date in Tunisia’s National Register of Enterprises",
+    "While sorting through the company’s records, a manager finds the minutes approving the 2025 accounts. The receipt for filing the financial statements with the National Register of Enterprises (RNE) is missing.",
+    "The minutes establish that the shareholders approved the accounts. Before submitting the documents again, we recommend checking with the register to see whether the company has already filed them.",
+    "If the company missed the filing, Article 84 of Tunisia’s Finance Act 2027 allows it to file without late penalties, subject to certain conditions. The relief covers formalities due on or before 31 December 2026, including updates to registered documents and beneficial ownership declarations.",
+    "Eligible businesses have from 1 January to 30 June 2027 to complete overdue formalities. The underlying fees remain payable. Penalties paid before the Act took effect are non-refundable."
+  ],
+  "zh-Hans": [
+    "突尼斯企业补办逾期登记手续有六个月宽限期",
+    "一位公司经理在整理档案时找到了股东会批准2025年度财务报表的会议记录，却怎么也找不到向突尼斯国家企业登记机构（RNE）报送财务报表的回执。",
+    "会议记录可以证明股东已批准财务报表。为避免重复报送，我们建议先向登记机构核实公司是否已经提交了相关材料。",
+    "如果确实漏报，根据突尼斯《2027年财政法》第84条，符合条件的企业可在补办手续时免缴逾期罚款。该措施适用于办理期限在2026年12月31日或之前届满的事项，也涵盖已登记文件的更新和受益所有人申报。",
+    "符合条件的企业可于2027年1月1日至6月30日补办相关手续。原应缴纳的费用仍须支付。该法生效前已缴纳的逾期罚款不予退还。"
+  ]
 }
