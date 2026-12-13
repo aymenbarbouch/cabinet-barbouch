@@ -69,6 +69,7 @@ for i,lang in enumerate(langs):
                     label=['Note commune','Tax circular','税务通函'][i]
                     body+=f' · <a href="{escape(n["note"])}">{label} 12/2024 ↗</a>'
                 body+='</aside>'
+                body+=btn()
                 
 
             if k>=15 and draft: title=draft+' · '+title
