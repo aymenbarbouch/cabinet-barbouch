@@ -5,10 +5,13 @@ from xml.etree import ElementTree as ET
 from urllib.parse import unquote
 pages=list(Path('dist').rglob('*.html'))
 assert len(pages)>=45
-assert len(ET.parse('release/sitemap.xml').getroot())==len(pages)
+assert len(ET.parse('release/sitemap.xml').getroot())==len(list(Path("release").rglob("*.html")))
 for f in pages:
     for u in re.findall(r'(?:href|src)="([^"]+)"',f.read_text()):
         if ":" not in u:assert (f.parent/unquote(u)).exists(),u
+    if any(x in f.read_text() for x in ['<h1>Brouillon ·','<h1>Draft ·','<h1>草稿 ·']):
+        assert not Path("release",f.relative_to("dist")).exists() and "noindex" in f.read_text()
+        continue
     q=Path("release",f.relative_to("dist")).read_text()
     assert q.count("hreflang=")==4 and "canonical" in q
 with sync_playwright() as p:
