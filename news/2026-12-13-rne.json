@@ -1,27 +1,27 @@
 {
-  "slug": "rne-2027",
-  "approved": false,
-  "date": "2026-12-11",
-  "source": "https://jort.tn/view/journal-officiel/ar/2026/118/loi-2026-22/",
-  "fr": [
-    "Six mois pour régulariser les dépôts en retard au RNE en Tunisie",
-    "En classant les documents de sa société, un gérant retrouve le procès-verbal de l’assemblée qui a approuvé les comptes de 2025. Il cherche le récépissé de dépôt des états financiers au Registre national des entreprises (RNE). Impossible de remettre la main dessus.",
-    "Le procès-verbal prouve que les associés ont approuvé les comptes. Avant de déposer à nouveau les mêmes documents, notre équipe recommande de vérifier auprès du registre si le dépôt a déjà été effectué.",
-    "Si le dépôt a été omis, l’article 84 de la loi de finances pour 2027 permet, sous conditions, de régulariser la situation sans payer les pénalités de retard. La mesure concerne les formalités dont le délai a expiré au plus tard le 31 décembre 2026. Elle couvre aussi la mise à jour des actes et la déclaration du bénéficiaire effectif.",
-    "Les entreprises concernées ont du 1er janvier au 30 juin 2027 pour accomplir les formalités en retard. Les droits restent dus. Les pénalités payées avant l’entrée en vigueur de la loi ne sont pas remboursées."
-  ],
-  "en": [
-    "Six months to bring overdue filings up to date in Tunisia’s National Register of Enterprises",
-    "While sorting through the company’s records, a manager finds the minutes approving the 2025 accounts. The receipt for filing the financial statements with the National Register of Enterprises (RNE) is missing.",
-    "The minutes establish that the shareholders approved the accounts. Before submitting the documents again, we recommend checking with the register to see whether the company has already filed them.",
-    "If the company missed the filing, Article 84 of Tunisia’s Finance Act 2027 allows it to file without late penalties, subject to certain conditions. The relief covers formalities due on or before 31 December 2026, including updates to registered documents and beneficial ownership declarations.",
-    "Eligible businesses have from 1 January to 30 June 2027 to complete overdue formalities. The underlying fees remain payable. Penalties paid before the Act took effect are non-refundable."
-  ],
-  "zh-Hans": [
-    "突尼斯企业补办逾期登记手续有六个月宽限期",
-    "一位公司经理在整理档案时找到了股东会批准2025年度财务报表的会议记录，却怎么也找不到向突尼斯国家企业登记机构（RNE）报送财务报表的回执。",
-    "会议记录可以证明股东已批准财务报表。为避免重复报送，我们建议先向登记机构核实公司是否已经提交了相关材料。",
-    "如果确实漏报，根据突尼斯《2027年财政法》第84条，符合条件的企业可在补办手续时免缴逾期罚款。该措施适用于办理期限在2026年12月31日或之前届满的事项，也涵盖已登记文件的更新和受益所有人申报。",
-    "符合条件的企业可于2027年1月1日至6月30日补办相关手续。原应缴纳的费用仍须支付。该法生效前已缴纳的逾期罚款不予退还。"
-  ]
+ "approved":false,
+ "slug":"tunisie-loi-finances-2027",
+ "date":"2026-12-11",
+ "source":"https://jort.tn/view/journal-officiel/ar/2026/118/loi-2026-22/",
+ "fr":[
+ "Ce que change la loi de finances 2027 en Tunisie",
+ "Vous envisagez de créer une entreprise en Tunisie en 2027 ? Certaines entreprises créées entre 2027 et 2030 pourront bénéficier de quatre ans d’exonération d’impôt sur le revenu ou sur les sociétés. L’activité exercée et la date de la déclaration d’investissement comptent parmi les critères à vérifier.",
+ "Dès le 1er janvier, les paiements reçus par les auto-entrepreneurs pour leur activité déclarée échappent à la retenue à la source au titre de ces impôts. La TVA sur les honoraires des avocats passe à 7 %.",
+ "Certaines dettes fiscales et douanières peuvent aussi faire l’objet d’une régularisation. Au Registre national des entreprises, les dirigeants ont jusqu’au 30 juin 2027 pour régulariser, sous conditions, les formalités en retard à la fin de 2026 sans payer les pénalités correspondantes.",
+ "Vous hésitez entre créer une société et reprendre une activité existante ? Avant de signer, échangez avec notre équipe pour comparer les conséquences fiscales des deux options."
+ ],
+ "en":[
+ "Tunisia’s Finance Act 2027: key changes",
+ "Planning to start a business in Tunisia in 2027? Certain businesses established between 2027 and 2030 may qualify for a four-year exemption from personal or corporate income tax. Eligibility depends in part on the business activity and the timing of the investment declaration.",
+ "From 1 January, payments received by entrepreneurs registered under the auto-entrepreneur scheme for their declared activity will be exempt from withholding on account of these taxes. VAT on lawyers’ fees will fall to 7%.",
+ "The Act also provides for the settlement of certain tax and customs debts. Eligible businesses have until 30 June 2027 to complete filings that were overdue at the end of 2026 with the National Register of Enterprises without incurring the corresponding late penalties.",
+ "Deciding whether to set up a company or take over an existing business? Speak to our team before you sign to compare the tax implications of each option."
+ ],
+ "zh-Hans":[
+ "突尼斯《2027年财政法》有哪些主要变化？",
+ "您计划于2027年在突尼斯创办企业吗？2027年至2030年间设立的部分企业可享受四年免征个人所得税或企业所得税的优惠。资格条件包括业务性质和投资申报时间。",
+ "自1月1日起，按照突尼斯个体创业者制度登记的经营者，就其已申报业务收取的款项免予预扣上述所得税。律师服务费的增值税税率降至7%。",
+ "该法也为清偿部分税款和海关欠款提供了便利。符合条件的企业可在2027年6月30日前，向国家企业登记机构补办截至2026年底已逾期的相关手续，并免缴相应的逾期罚款。",
+ "您在考虑新设公司还是接手现有业务？欢迎在签约前联系我们的团队，比较两种方案的税务影响。"
+ ]
 }
