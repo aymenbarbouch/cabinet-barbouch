@@ -11,26 +11,24 @@ footer{padding:0 6%;font-size:16px}
 .foot-action{background:#FAF9F6;color:#1E414D;padding:15px 25px;white-space:nowrap}
 .foot-action:after{content:' →';margin-left:14px}
 .foot-action:hover{background:#dfc48c;text-decoration:none}
-.foot-columns,.foot-base{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:3vw}
+.foot-columns,.foot-base{display:grid;grid-template-columns:1.2fr 1fr 1.15fr;gap:3vw}
 .foot-columns{padding:42px 0}
 .foot-columns>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
 .foot-columns h2{color:#dfc48c;letter-spacing:2px;text-transform:uppercase;font:600 13px/1.6 Arial,sans-serif;margin:0 0 10px}
-.foot-city{margin-top:13px;color:#d4e0e2}
 .foot-base{border-top:1px solid #faf9f64d;padding:20px 0;color:#d4e0e2;font-size:13px}
 .foot-base button{justify-self:end;font:inherit;color:inherit;background:none;border:none;padding:8px 0;cursor:pointer}
 .foot-base button:hover{text-decoration:underline}
 .foot-base a{padding:6px 0}
 @media(max-width:900px){
- .foot-columns,.foot-base{grid-template-columns:1.3fr 1fr 1.2fr}
+ .foot-columns,.foot-base{grid-template-columns:1.2fr 1fr 1.3fr}
  footer .brand{font-size:23px}
  footer .brand img{width:42px}
  footer{font-size:15px}
 }
 @media(max-width:760px){
  .foot-intro{flex-direction:column;align-items:flex-start}
- .foot-columns{grid-template-columns:1fr 1fr;gap:26px;padding:32px 0}
+ .foot-columns{grid-template-columns:1fr 1.3fr;gap:26px;padding:32px 0}
  .foot-columns>div:first-child{grid-column:1/-1}
- .foot-city{margin-top:4px}
  .foot-base{display:flex;flex-wrap:wrap;gap:14px}
  .foot-base .langs{gap:16px}
 }
@@ -49,3 +47,7 @@ footer{padding:0 6%;font-size:16px}
 @media (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){
  .practice:not(:hover):not(:focus-visible) .practice-preview{display:none}
 }
+.contact-list{display:grid;gap:10px;font-style:normal;max-width:100%}
+.contact-list>*{display:flex;align-items:flex-start;gap:10px;width:fit-content;overflow-wrap:anywhere;line-height:1.55}
+.contact-list svg{flex:none;margin-top:calc(.775em - 8.5px);color:#89662e}
+footer .contact-list svg{color:#dfc48c}
