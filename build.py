@@ -37,6 +37,19 @@ for i,lang in enumerate(langs):
         switch=''.join(f'<a lang="{langs[j]}" href="{pre}{path(j,k)}" '+('aria-current="page"' if i==j else '')+'>'+s+'</a>' for j,s in enumerate(['FR','EN','中文']))
         grid='<div class="grid">'+''.join(link(j,f'<em>{j-4:02}</em>'+t[j],'row') for j in range(5,15))+'</div>'
         contacts='<a href="mailto:Aymenbarbouch@pm.me">Aymenbarbouch@pm.me</a><a href="tel:+21696466606">+216 96 466 606</a><a href="https://wa.me/21629321652">WhatsApp +216 29 321 652</a>'
+        brand=f"""<a class="brand" translate="no" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>{['CABINET D’AVOCATS','LAW FIRM','律师事务所'][i]}</small></span></a>"""
+        explore,reach,top=[('Explorer','Nous joindre','Haut de page'),('Explore','Get in touch','Back to top'),('网站导航','联系我们','返回顶部')][i]
+        action=link(4,c[9],'foot-action') if k!=4 else f'<a class="foot-action" href="mailto:Aymenbarbouch@pm.me">{c[9]}</a>'
+        footer=f"""<footer>
+          <div class="foot-intro"><p>{c[5]}</p>{action}</div>
+          <div class="foot-columns">
+            <div>{brand}<div class="foot-city">{c[11]}</div></div>
+            <div><h2>{explore}</h2>{''.join(link(j) for j in range(1,4))}</div>
+            <div><h2>{reach}</h2>{contacts}</div>
+          </div>
+          <div class="foot-base"><span>© BARBOUCH</span><div class="langs">{switch}</div>
+            <button type="button" onclick="window.scrollTo(0,0)">{top} ↑</button></div>
+        </footer>"""
         desc=c[8]
         body=''
         if k==0:
@@ -89,6 +102,6 @@ for i,lang in enumerate(langs):
 <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 0 0 0 -0.7" result="mark"/>
 <feFlood flood-color="#1E414D" result="petrol"/>
 <feComposite in="mark" in2="petrol" operator="over"/>
-</filter></defs></svg><header><a class="brand" translate="no" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>{['CABINET D’AVOCATS','LAW FIRM','律师事务所'][i]}</small></span></a><nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main><footer>{link(1,'BARBOUCH · '+c[11])}{contacts}</footer></html>''')
+</filter></defs></svg><header>{brand}<nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main>{footer}</html>''')
 (out/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+base+'sitemap.xml' if base else 'Disallow: /'))
 if base:(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
