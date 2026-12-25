@@ -14,6 +14,46 @@ assert not base or base.startswith('https://')
 out=Path('dist' if not base else 'release')
 out.mkdir(exist_ok=True)
 for f in ['style.css','bee.webp','gallery.webp']:shutil.copy(f,out)
+import os, base64
+# Keep the portrait out of the public repository until publication is approved.
+portrait=Path('portrait.webp')
+if portrait.exists():
+    shutil.copy(portrait,out)
+elif os.getenv('PORTRAIT_WEBP_BASE64'):
+    (out/'portrait.webp').write_bytes(base64.b64decode(os.environ['PORTRAIT_WEBP_BASE64'],validate=True))
+else:
+    (out/'portrait.webp').unlink(missing_ok=True)
+shutil.copy('contact.js',out)
+direct=bool(base and os.getenv('CONTACT_MODE')=='direct')
+def firm(i,pre):
+    caption=['« Être avocat, c’est plus qu’une profession. C’est un état. »',
+             '“Being a lawyer is more than a profession. It is a way of being.”',
+             '“律师不仅是一种职业，更是一种立身处世的方式。”'][i]
+    alt=['Portrait en noir et blanc d’un avocat en robe','Black and white portrait of a lawyer in court robes','身着律师袍的律师黑白肖像'][i]
+    image=f'<img src="{pre}portrait.webp" alt="{alt}" width="618" height="810">' if (out/'portrait.webp').exists() else ''
+    return f'<figure class="firm-quote">{image}<blockquote>{caption}</blockquote></figure>'
+
+def enquiry(i):
+    name,email,subject,message,send,draft,helptext,ok,error,invalid=[
+      ('Nom et prénom','Adresse e-mail','Objet','Votre message','Envoyer le message','Préparer l’e-mail',
+       'Votre messagerie s’ouvrira. Vérifiez le message et cliquez sur « Envoyer » dans celle-ci.',
+       'Votre message a été accepté pour envoi.','Envoi non confirmé. Vous pouvez nous écrire directement à l’adresse indiquée.','Veuillez compléter tous les champs.'),
+      ('Full name','Email address','Subject','Your message','Send message','Prepare email',
+       'Your email app will open. Review the message and select Send there.',
+       'Your message has been accepted for delivery.','Sending could not be confirmed. Please use the email address shown.','Please complete all fields.'),
+      ('姓名','电子邮箱','主题','留言','发送留言','撰写邮件','将打开您的邮件应用。请核对内容后，在应用中点击“发送”。',
+       '您的留言已提交，等待发送。','无法确认是否已发送。请通过页面所列的电子邮箱联系我们。','请填写所有字段。')][i]
+    return f"""<form class="enquiry" method="post" action="/api/contact" data-mode="{'direct' if direct else 'draft'}"
+      data-draft="{helptext}" data-ok="{ok}" data-error="{error}" data-invalid="{invalid}">
+      <label>{name}<input required name="name" maxlength="100" autocomplete="name"></label>
+      <label>{email}<input required type="email" name="email" maxlength="254" pattern=".+@.+[.].+" autocomplete="email"></label>
+      <label>{subject}<input required name="subject" maxlength="120"></label>
+      <label>{message}<textarea required name="message" rows="5" maxlength="1200"></textarea></label>
+      <input hidden name="website" autocomplete="off">
+      <button class="btn" type="submit">{send if direct else draft}</button>
+      <output aria-live="polite">{'' if direct else helptext}</output>
+    </form>"""
+
 news=[json.loads(p.read_text()) for p in sorted(Path('news').glob('*.json'),reverse=True)]
 news=[n for n in news if n.get('approved') is True or (not base and n.get('approved') is False)]
 def path(i,k):
@@ -85,7 +125,7 @@ for i,lang in enumerate(langs):
         else:
             if k==1:
                 desc=c[6]
-                body='<article><p>'+desc+'</p></article>'+btn(2)
+                body=firm(i,pre)+'<article><p>'+desc+'</p></article>'+btn(2)
             if k==2:
                 desc=', '.join(t[5:15])
                 body=grid
@@ -95,7 +135,7 @@ for i,lang in enumerate(langs):
                 if not news and not base:body+=f'<aside>{c[14]}<h3>{c[13]}</h3></aside>'
             if k==4:
                 desc=c[10]
-                body=f'<p>{desc}</p><aside>{contacts}</aside>'
+                body=f'<div class="contact-layout"><div><p>{desc}</p><aside>{contacts}</aside></div>{enquiry(i)}</div>'
             if 5<=k<15:
                 a,b,d=[r[i] for r in rows[(k-5)*5+2:(k-5)*5+5]]
                 desc=a+'. '+b
@@ -123,6 +163,7 @@ for i,lang in enumerate(langs):
             urls.append(url(i,k))
             seo=f'<link rel="canonical" href="{url(i,k)}">'+''.join(f'<link rel="alternate" hreflang="{l}" href="{url(j%3,k)}">' for j,l in enumerate(langs+['x-default']))
         data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'Aymenbarbouch@pm.me','address':{'@type':'PostalAddress','streetAddress':street,'addressLocality':'Bizerte','addressCountry':'TN'}}
+        contact_script=f'<script src="{pre}contact.js" defer></script>' if k==4 else ''
         heading=escape((title+' · ' if k else '')+'BARBOUCH | '+c[7])
         dest.write_text(f'''<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{heading}</title><meta name="description" content="{escape(desc[:190])}">{seo}<link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}bee.webp"><script type="application/ld+json">{json.dumps(data)}</script>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -130,6 +171,6 @@ for i,lang in enumerate(langs):
 <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 0 0 0 -0.7" result="mark"/>
 <feFlood flood-color="#1E414D" result="petrol"/>
 <feComposite in="mark" in2="petrol" operator="over"/>
-</filter></defs></svg><header>{brand}<nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main>{footer}</html>''')
+</filter></defs></svg><header>{brand}<nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main>{footer}{contact_script}</html>''')
 (out/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+base+'sitemap.xml' if base else 'Disallow: /'))
 if base:(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
