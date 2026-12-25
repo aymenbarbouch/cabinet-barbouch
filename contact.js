@@ -1,3 +1,9 @@
+const siteHeader=document.querySelector('header')
+if(siteHeader && 'ResizeObserver' in window){
+  const syncHeader=()=>document.documentElement.style.setProperty('--header-height',siteHeader.offsetHeight+'px')
+  syncHeader()
+  new ResizeObserver(syncHeader).observe(siteHeader)
+}
 document.addEventListener('submit',async event=>{
   const form=event.target
   if(!form.matches('.enquiry'))return
