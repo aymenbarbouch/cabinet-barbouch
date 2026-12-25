@@ -6,6 +6,8 @@ def read(name):
     return [line.split('|') for line in Path(name+'.txt').read_text().splitlines()]
 copy=read('copy')
 rows=read('practice')
+services=read('services')
+assert len(services)==20 and all(len(r)==3 for r in services)
 assert len(rows)==50 and all(len(r)==3 for r in copy+rows)
 langs=['fr','en','zh-Hans']
 paths=['fr','en','zh']
@@ -74,6 +76,8 @@ for i,lang in enumerate(langs):
         dest.parent.mkdir(exist_ok=True)
         pre='' if i==k==0 else '../'
         def link(j,label='',cls=''):
+            if j==4:
+                return f'<a class="{cls}" href="#contact">'+(label or t[j])+'</a>'
             return f'<a class="{cls}" href="{pre}{path(i,j)}">'+(label or t[j])+'</a>'
         def btn(j=4):return link(j,c[9] if j==4 else t[j],'btn')
         nav=''.join(link(j) for j in range(1,5))
@@ -108,16 +112,20 @@ for i,lang in enumerate(langs):
         </address>"""
         brand=f"""<a class="brand" translate="no" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>{['CABINET D’AVOCATS','LAW FIRM','律师事务所'][i]}</small></span></a>"""
         explore,reach,top=[('Explorer','Nous joindre','Haut de page'),('Explore','Get in touch','Back to top'),('网站导航','联系我们','返回顶部')][i]
-        action=link(4,c[9],'foot-action') if k!=4 else f'<a class="foot-action" href="mailto:contact@barbouchavocats.com">{c[9]}</a>'
+        contact_title='h1' if k==4 else 'h2'
+        contact=f"""<section class="contact-layout" id="contact" tabindex="-1" aria-labelledby="contact-title">
+          <div><{contact_title} id="contact-title">{c[9]}</{contact_title}><p>{c[10]}</p><aside>{contacts}</aside></div>
+          {enquiry(i)}
+        </section>"""
         footer=f"""<footer>
-          <div class="foot-intro"><p>{c[5]}</p>{action}</div>
+          <div class="foot-intro"><p>{c[5]}</p><a class="foot-action" href="mailto:contact@barbouchavocats.com">{['Écrire au cabinet','Email the firm','发送邮件'][i]}</a></div>
           <div class="foot-columns">
             <div>{brand}</div>
             <div><h2>{explore}</h2>{''.join(link(j) for j in range(1,4))}</div>
             <div><h2>{reach}</h2>{contacts}</div>
           </div>
           <div class="foot-base"><span>© BARBOUCH</span><div class="langs">{switch}</div>
-            <button type="button" onclick="window.scrollTo(0,0)">{top} ↑</button></div>
+            <button type="button" onclick="window.scrollTo(0,0)">{top}</button></div>
         </footer>"""
         desc=c[8]
         body=''
@@ -137,20 +145,21 @@ for i,lang in enumerate(langs):
                 if not news and not base:body+=f'<aside>{c[14]}<h3>{c[13]}</h3></aside>'
             if k==4:
                 desc=c[10]
-                body=f'<div class="contact-layout"><div><p>{desc}</p><aside>{contacts}</aside></div>{enquiry(i)}</div>'
+                body=''
             if 5<=k<15:
                 a,b,d=[r[i] for r in rows[(k-5)*5+2:(k-5)*5+5]]
                 desc=a+'. '+b
-                body=f'<article><h3>{a}</h3><p>{b}</p></article><aside><strong>{c[16]}</strong><p>{d}</p></aside>'+btn()
+                focus,detail=[r[i] for r in services[(k-5)*2:(k-4)*2]]
+                body=f'<article class="service"><h2>{a}</h2><p>{b}</p><h2>{focus}</h2><p>{detail}</p></article><aside><strong>{c[16]}</strong><p>{d}</p></aside>'+btn()
             if k>=15:
                 n=news[k-15]
                 desc=n[lang][1]
                 draft=['Brouillon','Draft','草稿'][i] if not n['approved'] else ''
                 body='<article>'+''.join('<'+tag+'>'+escape(x)+'</'+tag+'>' for tag,x in zip(['p','h3','p','h3','p','p']  + ['p']*len(n[lang]) if n.get('note') else ['p']*len(n[lang]),n[lang][1:]))+'</article>'
-                body+=f'<aside><a href="{escape(n["source"])}">JORT · {n["date"]} ↗</a>'
+                body+=f'<aside><a href="{escape(n["source"])}">JORT · {n["date"]}</a>'
                 if n.get('note'):
                     label=['Note commune','Tax circular','税务通函'][i]
-                    body+=f' · <a href="{escape(n["note"])}">{label} 12/2024 ↗</a>'
+                    body+=f' · <a href="{escape(n["note"])}">{label} 12/2024</a>'
                 body+='</aside>'
                 if n.get('published'):
                     body=f'<time datetime="{escape(n["published"])}">{escape(n["dates"][i])}</time>'+body
@@ -159,13 +168,13 @@ for i,lang in enumerate(langs):
                 
 
             if k>=15 and draft: title=draft+' · '+title
-            body='<section><span class="tag">'+(link(3) if k>=15 else link(2) if 5<=k<15 else link(0,c[7]))+'</span><h1>'+escape(title)+'</h1>'+body+'</section>'
+            if k!=4:body='<section><span class="tag">'+(link(3) if k>=15 else link(2) if 5<=k<15 else link(0,c[7]))+'</span><h1>'+escape(title)+'</h1>'+body+'</section>'
         seo='<meta name="robots" content="noindex,nofollow">'
         if base:
             urls.append(url(i,k))
             seo=f'<link rel="canonical" href="{url(i,k)}">'+''.join(f'<link rel="alternate" hreflang="{l}" href="{url(j%3,k)}">' for j,l in enumerate(langs+['x-default']))
         data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'contact@barbouchavocats.com','address':{'@type':'PostalAddress','streetAddress':street,'addressLocality':'Bizerte','addressCountry':'TN'}}
-        contact_script=f'<script src="{pre}contact.js" defer></script>' if k==4 else ''
+        contact_script=f'<script src="{pre}contact.js" defer></script>'
         heading=escape((title+' · ' if k else '')+'BARBOUCH | '+c[7])
         dest.write_text(f'''<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{heading}</title><meta name="description" content="{escape(desc[:190])}">{seo}<link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}bee.webp"><script type="application/ld+json">{json.dumps(data)}</script>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -173,6 +182,6 @@ for i,lang in enumerate(langs):
 <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 0 0 0 -0.7" result="mark"/>
 <feFlood flood-color="#1E414D" result="petrol"/>
 <feComposite in="mark" in2="petrol" operator="over"/>
-</filter></defs></svg><header>{brand}<nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main>{footer}{contact_script}</html>''')
+</filter></defs></svg><header>{brand}<nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}{contact}</main>{footer}{contact_script}</html>''')
 (out/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+base+'sitemap.xml' if base else 'Disallow: /'))
 if base:(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
