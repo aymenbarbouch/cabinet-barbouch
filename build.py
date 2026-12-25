@@ -89,6 +89,6 @@ for i,lang in enumerate(langs):
 <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  6 0 0 0 -0.7" result="mark"/>
 <feFlood flood-color="#1E414D" result="petrol"/>
 <feComposite in="mark" in2="petrol" operator="over"/>
-</filter></defs></svg><header><a class="brand" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>CABINET D’AVOCATS · LAW FIRM · 律师事务所</small></span></a><nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main><footer>{link(1,'BARBOUCH · '+c[11])}{contacts}</footer></html>''')
+</filter></defs></svg><header><a class="brand" translate="no" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>{['CABINET D’AVOCATS','LAW FIRM','律师事务所'][i]}</small></span></a><nav>{nav}</nav><div class="langs">{switch}</div></header><main>{body}</main><footer>{link(1,'BARBOUCH · '+c[11])}{contacts}</footer></html>''')
 (out/'robots.txt').write_text('User-agent: *\n'+('Allow: /\nSitemap: '+base+'sitemap.xml' if base else 'Disallow: /'))
 if base:(out/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
