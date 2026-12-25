@@ -25,13 +25,14 @@ else:
     (out/'portrait.webp').unlink(missing_ok=True)
 shutil.copy('contact.js',out)
 direct=bool(base and os.getenv('CONTACT_MODE')=='direct')
-def firm(i,pre):
+def firm(i,pre,home=False):
     caption=['« Être avocat, c’est plus qu’une profession. C’est un état. »',
              '“Being a lawyer is more than a profession. It is a way of being.”',
              '“律师不仅是一种职业，更是一种立身处世的方式。”'][i]
     alt=['Portrait en noir et blanc d’un avocat en robe','Black and white portrait of a lawyer in court robes','身着律师袍的律师黑白肖像'][i]
     image=f'<img src="{pre}portrait.webp" alt="{alt}" width="618" height="810">' if (out/'portrait.webp').exists() else ''
-    return f'<figure class="firm-quote">{image}<blockquote>{caption}</blockquote></figure>'
+    style='home-quote' if home else 'firm-quote'
+    return f'<figure class="{style}">{image}<figcaption><blockquote>{caption}</blockquote><span class="signature" translate="no">Aymen Barbouch</span></figcaption></figure>' 
 
 def enquiry(i):
     name,email,subject,message,send,draft,helptext,ok,error,invalid=[
@@ -122,6 +123,7 @@ for i,lang in enumerate(langs):
         body=''
         if k==0:
             body=f'<div class="hero"><div><span class="tag">{c[7]}</span><h1>{c[5]}</h1><p>{desc}</p>{btn()}</div><img src="gallery.webp" alt="{c[15]}"></div><section><h2>{c[17]}</h2>{grid}</section>'.replace('src="gallery','src="'+pre+'gallery')
+            body+=firm(i,pre,home=True)
         else:
             if k==1:
                 desc=c[6]
