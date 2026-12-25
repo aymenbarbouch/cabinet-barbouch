@@ -25,6 +25,8 @@ def url(i,k):
 urls=[]
 for i,lang in enumerate(langs):
     c=[row[i] for row in copy]
+    street='11, rue Habib Thamer'
+    address=f'{street}, {c[11]}' if i!=2 else f'{c[11]}，{street}'
     t=c[:5]+[r[i] for r in rows[1::5]]+[n[lang][0] for n in news]
     for k,title in enumerate(t):
         dest=out/path(i,k)
@@ -35,7 +37,15 @@ for i,lang in enumerate(langs):
         def btn(j=4):return link(j,c[9] if j==4 else t[j],'btn')
         nav=''.join(link(j) for j in range(1,5))
         switch=''.join(f'<a lang="{langs[j]}" href="{pre}{path(j,k)}" '+('aria-current="page"' if i==j else '')+'>'+s+'</a>' for j,s in enumerate(['FR','EN','中文']))
-        grid='<div class="grid">'+''.join(link(j,f'<em>{j-4:02}</em>'+t[j],'row') for j in range(5,15))+'</div>'
+        def practice_link(j):
+            title_html=f'<em>{j-4:02}</em>{t[j]}'
+            if k!=0:
+                return link(j,title_html,'row')
+            start=(j-5)*5
+            scope,example=rows[start+2][i],rows[start+3][i]
+            return link(j,f'<span class="practice-title">{title_html}</span>'
+                          f'<span class="practice-preview"><strong>{scope}</strong>{example}</span>', 'row practice')
+        grid='<div class="grid">'+''.join(practice_link(j) for j in range(5,15))+'</div>'
         contacts='<a href="mailto:Aymenbarbouch@pm.me">Aymenbarbouch@pm.me</a><a href="tel:+21696466606">+216 96 466 606</a><a href="https://wa.me/21629321652">WhatsApp +216 29 321 652</a>'
         brand=f"""<a class="brand" translate="no" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>{['CABINET D’AVOCATS','LAW FIRM','律师事务所'][i]}</small></span></a>"""
         explore,reach,top=[('Explorer','Nous joindre','Haut de page'),('Explore','Get in touch','Back to top'),('网站导航','联系我们','返回顶部')][i]
@@ -43,7 +53,7 @@ for i,lang in enumerate(langs):
         footer=f"""<footer>
           <div class="foot-intro"><p>{c[5]}</p>{action}</div>
           <div class="foot-columns">
-            <div>{brand}<div class="foot-city">{c[11]}</div></div>
+            <div>{brand}<div class="foot-city">{address}</div></div>
             <div><h2>{explore}</h2>{''.join(link(j) for j in range(1,4))}</div>
             <div><h2>{reach}</h2>{contacts}</div>
           </div>
@@ -67,7 +77,7 @@ for i,lang in enumerate(langs):
                 if not news and not base:body+=f'<aside>{c[14]}<h3>{c[13]}</h3></aside>'
             if k==4:
                 desc=c[10]
-                body=f'<h3>{c[11]}</h3><p>{desc}</p><aside>'+contacts.replace('</a>','</a><br>')+'</aside>'
+                body=f'<h3>{address}</h3><p>{desc}</p><aside>'+contacts.replace('</a>','</a><br>')+'</aside>'
             if 5<=k<15:
                 a,b,d=[r[i] for r in rows[(k-5)*5+2:(k-5)*5+5]]
                 desc=a+'. '+b
@@ -94,7 +104,7 @@ for i,lang in enumerate(langs):
         if base:
             urls.append(url(i,k))
             seo=f'<link rel="canonical" href="{url(i,k)}">'+''.join(f'<link rel="alternate" hreflang="{l}" href="{url(j%3,k)}">' for j,l in enumerate(langs+['x-default']))
-        data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'Aymenbarbouch@pm.me','address':{'@type':'PostalAddress','addressLocality':'Bizerte','addressCountry':'TN'}}
+        data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'Aymenbarbouch@pm.me','address':{'@type':'PostalAddress','streetAddress':street,'addressLocality':'Bizerte','addressCountry':'TN'}}
         heading=escape((title+' · ' if k else '')+'BARBOUCH | '+c[7])
         dest.write_text(f'''<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{heading}</title><meta name="description" content="{escape(desc[:190])}">{seo}<link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}bee.webp"><script type="application/ld+json">{json.dumps(data)}</script>
 <body><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
