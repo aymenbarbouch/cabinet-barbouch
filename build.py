@@ -102,13 +102,13 @@ for i,lang in enumerate(langs):
         chat=icon('<path d="M3.5 17A10 10 0 1 1 7 20.6L2 22Z"/><g transform="translate(5.4 5.4) scale(.55)" stroke-width="2.4">'+handset+'</g>')
         contacts=f"""<address class="contact-list">
           <span>{pin}<span>{address}</span></span>
-          <a href="mailto:Aymenbarbouch@pm.me">{mail}<span>Aymenbarbouch@pm.me</span></a>
+          <a href="mailto:contact@barbouchavocats.com">{mail}<span>contact@barbouchavocats.com</span></a>
           <a href="tel:+21696466606">{phone}<span>+216 96 466 606</span></a>
           <a href="https://wa.me/21629321652">{chat}<span>WhatsApp +216 29 321 652</span></a>
         </address>"""
         brand=f"""<a class="brand" translate="no" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>{['CABINET D’AVOCATS','LAW FIRM','律师事务所'][i]}</small></span></a>"""
         explore,reach,top=[('Explorer','Nous joindre','Haut de page'),('Explore','Get in touch','Back to top'),('网站导航','联系我们','返回顶部')][i]
-        action=link(4,c[9],'foot-action') if k!=4 else f'<a class="foot-action" href="mailto:Aymenbarbouch@pm.me">{c[9]}</a>'
+        action=link(4,c[9],'foot-action') if k!=4 else f'<a class="foot-action" href="mailto:contact@barbouchavocats.com">{c[9]}</a>'
         footer=f"""<footer>
           <div class="foot-intro"><p>{c[5]}</p>{action}</div>
           <div class="foot-columns">
@@ -164,7 +164,7 @@ for i,lang in enumerate(langs):
         if base:
             urls.append(url(i,k))
             seo=f'<link rel="canonical" href="{url(i,k)}">'+''.join(f'<link rel="alternate" hreflang="{l}" href="{url(j%3,k)}">' for j,l in enumerate(langs+['x-default']))
-        data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'Aymenbarbouch@pm.me','address':{'@type':'PostalAddress','streetAddress':street,'addressLocality':'Bizerte','addressCountry':'TN'}}
+        data={'@context':'https://schema.org','@type':'LegalService','name':'BARBOUCH','areaServed':'TN','telephone':'+21696466606','email':'contact@barbouchavocats.com','address':{'@type':'PostalAddress','streetAddress':street,'addressLocality':'Bizerte','addressCountry':'TN'}}
         contact_script=f'<script src="{pre}contact.js" defer></script>' if k==4 else ''
         heading=escape((title+' · ' if k else '')+'BARBOUCH | '+c[7])
         dest.write_text(f'''<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{heading}</title><meta name="description" content="{escape(desc[:190])}">{seo}<link rel="stylesheet" href="{pre}style.css"><link rel="icon" href="{pre}bee.webp"><script type="application/ld+json">{json.dumps(data)}</script>
