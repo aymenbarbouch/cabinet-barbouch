@@ -26,9 +26,9 @@ else:
 shutil.copy('contact.js',out)
 direct=bool(base and os.getenv('CONTACT_MODE')=='direct')
 def firm(i,pre,home=False):
-    caption=['« Être avocat, c’est plus qu’une profession. C’est un état. »',
-             '“Being a lawyer is more than a profession. It is a way of being.”',
-             '“律师不仅是一种职业，更是一种立身处世的方式。”'][i]
+    caption=['« Il est des professions que l’on exerce et d’autres qui finissent par nous habiter. »',
+             '“Some professions we practise. Others, in time, become part of who we are.”',
+             '“有些职业是我们所从事的工作，有些职业却在岁月中成为我们生命的一部分。”'][i]
     alt=['Portrait en noir et blanc d’un avocat en robe','Black and white portrait of a lawyer in court robes','身着律师袍的律师黑白肖像'][i]
     image=f'<img src="{pre}portrait.webp" alt="{alt}" width="618" height="810">' if (out/'portrait.webp').exists() else ''
     style='home-quote' if home else 'firm-quote'
