@@ -38,8 +38,21 @@ footer{padding:0 6%;font-size:16px}
 .practice:after{content:none}
 .practice-title{display:flex;align-items:center}
 .practice-title:after{content:'↗';margin-left:auto;padding-left:18px}
-.practice-preview{display:block;padding:14px 12px 0 0;font:16px/1.6 Arial,sans-serif}
-.practice-preview strong{display:block;margin-bottom:5px}
+.practices{align-items:start}
+.practice-panel{display:grid;grid-template-rows:1fr}
+.practice-preview{display:block;min-height:0;overflow:hidden;padding-right:12px;font:16px/1.6 Arial,sans-serif}
+.practice-preview strong{display:block;padding-top:14px;margin-bottom:5px}
+@media(max-width:980px){
+ .practices{display:flex;flex-direction:column;align-items:stretch}
+ .practice-column{display:contents}
+}
+@media(hover:hover) and (pointer:fine){
+ .practice-panel{grid-template-rows:0fr;opacity:0}
+ .practice:is(:hover,:focus-visible) .practice-panel{grid-template-rows:1fr;opacity:1}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .practice-panel{transition:grid-template-rows .32s cubic-bezier(.25,.65,.3,1),opacity .22s ease}
+}
 .contact-list{display:grid;gap:10px;font-style:normal;max-width:100%}
 .contact-list>*{display:flex;align-items:flex-start;gap:10px;width:fit-content;overflow-wrap:anywhere;line-height:1.55}
 .contact-list svg{flex:none;margin-top:calc(.775em - 8.5px);color:#89662e}
