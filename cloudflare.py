@@ -33,8 +33,6 @@ def clean_link(match):
 for page in root.rglob("*.html"):
     page_url = origin + "/" + page.relative_to(root).as_posix()
     html = re.sub(r'href="([^"]+\.html)"', clean_link, page.read_text())
-    if os.getenv("CABINET_MAIL_READY") == "yes":
-        html = html.replace("Aymenbarbouch@pm.me", "contact@barbouchavocats.com")
     page.write_text(html)
 sitemap = root / "sitemap.xml"
 sitemap.write_text(sitemap.read_text().replace(".html</loc>", "</loc>"))
