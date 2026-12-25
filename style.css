@@ -1,4 +1,5 @@
-*{box-sizing:border-box}body{margin:0;background:#FAF9F6;color:#1E414D;font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px}header,nav,.brand,.langs{display:flex;align-items:center;gap:2vw}header{padding:22px 6%;justify-content:space-between;font-size:14px;border-bottom:1px solid #1e414d30}header{flex-wrap:wrap;position:sticky;top:0;z-index:100;background:#FAF9F6}.brand{gap:12px;font:30px/1 Georgia,serif;letter-spacing:3px}.brand img{width:54px}.brand small{display:block;font:9px/2 Arial;letter-spacing:1px}.langs{gap:12px;font-size:13px}a[aria-current]{border-bottom:2px solid #b28d4c}.hero,footer{background:#1E414D;color:#FAF9F6}.hero{display:grid;grid-template-columns:54% 46%;align-items:center}.hero>div{padding:8% 10% 8% 11%}.hero img{width:100%;display:block}.tag,.btn,em{font:600 12px/1.6 Arial;letter-spacing:2px;text-transform:uppercase}.tag:before{content:'';display:inline-block;vertical-align:middle;width:42px;height:1px;background:#bc995a;margin-right:16px}h1,h2,h3{font:400 clamp(38px,5vw,80px)/1.07 Georgia,'Liberation Serif',serif;letter-spacing:-.03em;margin:28px 0;text-wrap:balance}h2{font-size:clamp(32px,4vw,56px)}h3{font-size:30px}p{max-width:62ch;line-height:1.8}.hero p{max-width:43ch;color:#e3e9e8}.btn{display:inline-block;background:#1E414D;color:#FAF9F6;padding:16px 22px;margin-top:18px;letter-spacing:1px}.hero .btn{background:#FAF9F6;color:#1E414D}.btn:after,.row:after{content:' ↗';padding-left:18px}section{padding:5vw 6% 7vw;min-height:70vh}.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}.row{display:flex;align-items:center;border-top:1px solid #1e414d38;padding:20px 0;font:24px/1.2 Georgia,serif}.row:after{margin-left:auto}em{color:#89662e;margin-right:20px}article{max-width:870px}article p{font:22px/1.7 Georgia,serif}aside{border-left:2px solid #bc995a;padding-left:24px;margin:36px 0}html:lang(zh) h1{line-height:1.35}
+*{box-sizing:border-box}body{margin:0;background:#FAF9F6;color:#1E414D;font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px}header,nav,.brand,.langs{display:flex;align-items:center;gap:2vw}header{padding:22px 6%;justify-content:space-between;font-size:14px;border-bottom:1px solid #1e414d30}header{flex-wrap:wrap;position:sticky;top:0;z-index:100;background:#FAF9F6}.brand{gap:12px;font:30px/1 Georgia,serif;letter-spacing:3px}.brand img{width:54px}.brand small{display:block;font:9px/2 Arial;letter-spacing:1px}.langs{gap:12px;font-size:13px}a[aria-current]{border-bottom:2px solid #b28d4c}.hero,footer{background:#1E414D;color:#FAF9F6}.hero{display:grid;grid-template-columns:54% 46%;align-items:center}.hero>div{padding:8% 10% 8% 11%}.hero img{width:100%;display:block}.tag,.btn,em{font:600 12px/1.6 Arial;letter-spacing:2px;text-transform:uppercase}.tag:before{content:'';display:inline-block;vertical-align:middle;width:42px;height:1px;background:#bc995a;margin-right:16px}h1,h2,h3{font:400 clamp(38px,5vw,80px)/1.07 Georgia,'Liberation Serif',serif;letter-spacing:-.03em;margin:28px 0;text-wrap:balance}h2{font-size:clamp(32px,4vw,56px)}h3{font-size:30px}p{max-width:62ch;line-height:1.8}.hero p{max-width:43ch;color:#e3e9e8}.btn{display:inline-block;background:#1E414D;color:#FAF9F6;padding:16px 22px;margin-top:18px;letter-spacing:1px}.hero .btn{background:#FAF9F6;color:#1E414D}
+section{padding:5vw 6% 7vw;min-height:70vh}.grid{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}.row{display:flex;align-items:center;border-top:1px solid #1e414d38;padding:20px 0;font:24px/1.2 Georgia,serif}em{color:#89662e;margin-right:20px}article{max-width:870px}article p{font:22px/1.7 Georgia,serif}aside{border-left:2px solid #bc995a;padding-left:24px;margin:36px 0}html:lang(zh) h1{line-height:1.35}
 @media(max-width:980px){nav{order:3;width:100%;justify-content:space-between;flex-wrap:wrap}.hero{grid-template-columns:1fr 1fr}.hero>div{padding:9%}.grid{display:block}}
 @media(max-width:760px){.hero{display:block}.hero>div,section{padding:40px 6%}.brand{font-size:21px;gap:7px}.brand small{font-size:7px;letter-spacing:.5px}.brand img{width:39px}.langs{gap:7px}header{padding-block:16px;row-gap:15px}nav{font-size:12px}article p,.row{font-size:19px}h1{font-size:42px}.tag{letter-spacing:1px}}
 .brand img{background:#1E414D;filter:url(#bee-background)}
@@ -9,7 +10,7 @@ footer{padding:0 6%;font-size:16px}
 .foot-intro{padding:clamp(34px,4vw,70px) 0;border-bottom:1px solid #faf9f64d}
 .foot-intro p{margin:0;font:clamp(29px,3vw,48px)/1.2 Georgia,'Liberation Serif',serif;text-wrap:balance;letter-spacing:-.02em}
 .foot-action{background:#FAF9F6;color:#1E414D;padding:15px 25px;white-space:nowrap}
-.foot-action:after{content:' →';margin-left:14px}
+
 .foot-columns,.foot-base{display:grid;grid-template-columns:1.2fr 1fr 1.15fr;gap:3vw}
 .foot-columns{padding:42px 0}
 .foot-columns>div{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
@@ -35,9 +36,9 @@ footer{padding:0 6%;font-size:16px}
  .foot-base span{order:3;width:100%;font-size:11px}
 }
 .practice{display:block;scroll-margin-top:155px}
-.practice:after{content:none}
+
 .practice-title{display:flex;align-items:center}
-.practice-title:after{content:'↗';margin-left:auto;padding-left:18px}
+
 .practices{align-items:start}
 .practice-panel{display:grid;grid-template-rows:1fr}
 .practice-preview{display:block;min-height:0;overflow:hidden;padding-right:12px;font:16px/1.6 Arial,sans-serif}
@@ -93,3 +94,12 @@ footer .contact-list svg{color:#dfc48c}
  .home-quote .signature{justify-content:center;margin-top:22px;font-size:12px}
  .home-quote .signature:after{content:'';width:38px;height:1px;background:#b28d4c}
 }
+
+.service h2{font-size:clamp(25px,2.4vw,34px);line-height:1.2;margin:32px 0 12px}
+.service p{margin:0 0 24px}
+#contact{min-height:0;margin:0 6%;padding:clamp(36px,5vw,80px) 0;border-top:1px solid #1e414d38;scroll-margin-top:var(--header-height,150px)}
+#contact:focus{outline:none}
+#contact :is(h1,h2){margin:0 0 20px;font-size:clamp(32px,3.8vw,52px)}
+#contact aside{margin:24px 0 0}
+#contact .contact-list{font-size:clamp(14px,1.4vw,17px)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
