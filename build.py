@@ -43,9 +43,15 @@ for i,lang in enumerate(langs):
                 return link(j,title_html,'row')
             start=(j-5)*5
             scope,example=rows[start+2][i],rows[start+3][i]
-            return link(j,f'<span class="practice-title">{title_html}</span>'
-                          f'<span class="practice-preview"><strong>{scope}</strong>{example}</span>', 'row practice')
-        grid='<div class="grid">'+''.join(practice_link(j) for j in range(5,15))+'</div>'
+            return (f'<a class="row practice" href="{pre}{path(i,j)}" style="order:{j-4}">'
+                    f'<span class="practice-title">{title_html}</span>'
+                    f'<span class="practice-panel"><span class="practice-preview">'
+                    f'<strong>{scope}</strong>{example}</span></span></a>')
+        if k==0:
+            columns=['<div class="practice-column">'+''.join(practice_link(j) for j in range(start,15,2))+'</div>' for start in (5,6)]
+            grid='<div class="grid practices">'+''.join(columns)+'</div>'
+        else:
+            grid='<div class="grid">'+''.join(practice_link(j) for j in range(5,15))+'</div>'
         def icon(shape):
             return f'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{shape}</svg>'
         pin=icon('<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>')
