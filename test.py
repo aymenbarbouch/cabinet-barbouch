@@ -26,6 +26,6 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.images].every(x=>x.naturalWidth)'),(w,f)
             if f==Path('dist/index.html'):page.screenshot(path=f'../home{w}.png')
     page.goto(Path('dist/index.html').resolve().as_uri())
-    for el in ['.langs a:last-child','nav a:nth-child(2)','.row:nth-child(3)','.langs a:nth-child(2)','.btn']:
+    for el in ['header .langs a:last-child','nav a:nth-child(2)','.row:nth-child(3)','header .langs a:nth-child(2)','.btn']:
         page.locator(el).click()
         print(page.title())
