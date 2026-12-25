@@ -38,3 +38,14 @@ footer{padding:0 6%;font-size:16px}
  .foot-columns{grid-template-columns:1fr}
  .foot-base span{order:3;width:100%;font-size:11px}
 }
+.practice{display:block;align-self:start}
+.practice:hover{text-decoration:none}
+.practice:after{content:none}
+.practice-title{display:flex;align-items:center}
+.practice-title:after{content:'↗';margin-left:auto;padding-left:18px}
+.practice:is(:hover,:focus-visible) .practice-title:after{color:#987236}
+.practice-preview{display:block;padding:14px 12px 0 0;font:16px/1.6 Arial,sans-serif}
+.practice-preview strong{display:block;margin-bottom:5px}
+@media (hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){
+ .practice:not(:hover):not(:focus-visible) .practice-preview{display:none}
+}
