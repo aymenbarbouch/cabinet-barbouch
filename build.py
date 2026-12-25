@@ -46,14 +46,26 @@ for i,lang in enumerate(langs):
             return link(j,f'<span class="practice-title">{title_html}</span>'
                           f'<span class="practice-preview"><strong>{scope}</strong>{example}</span>', 'row practice')
         grid='<div class="grid">'+''.join(practice_link(j) for j in range(5,15))+'</div>'
-        contacts='<a href="mailto:Aymenbarbouch@pm.me">Aymenbarbouch@pm.me</a><a href="tel:+21696466606">+216 96 466 606</a><a href="https://wa.me/21629321652">WhatsApp +216 29 321 652</a>'
+        def icon(shape):
+            return f'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{shape}</svg>'
+        pin=icon('<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>')
+        mail=icon('<rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>')
+        handset='<path d="M5 3h3l2 5-2.4 2.4a15 15 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/>'
+        phone=icon(handset)
+        chat=icon('<path d="M3.5 17A10 10 0 1 1 7 20.6L2 22Z"/><g transform="translate(5.4 5.4) scale(.55)" stroke-width="2.4">'+handset+'</g>')
+        contacts=f"""<address class="contact-list">
+          <span>{pin}<span>{address}</span></span>
+          <a href="mailto:Aymenbarbouch@pm.me">{mail}<span>Aymenbarbouch@pm.me</span></a>
+          <a href="tel:+21696466606">{phone}<span>+216 96 466 606</span></a>
+          <a href="https://wa.me/21629321652">{chat}<span>WhatsApp +216 29 321 652</span></a>
+        </address>"""
         brand=f"""<a class="brand" translate="no" href="{pre}{path(i,0)}"><img src="{pre}bee.webp" alt=""><span>BARBOUCH<small>{['CABINET D’AVOCATS','LAW FIRM','律师事务所'][i]}</small></span></a>"""
         explore,reach,top=[('Explorer','Nous joindre','Haut de page'),('Explore','Get in touch','Back to top'),('网站导航','联系我们','返回顶部')][i]
         action=link(4,c[9],'foot-action') if k!=4 else f'<a class="foot-action" href="mailto:Aymenbarbouch@pm.me">{c[9]}</a>'
         footer=f"""<footer>
           <div class="foot-intro"><p>{c[5]}</p>{action}</div>
           <div class="foot-columns">
-            <div>{brand}<div class="foot-city">{address}</div></div>
+            <div>{brand}</div>
             <div><h2>{explore}</h2>{''.join(link(j) for j in range(1,4))}</div>
             <div><h2>{reach}</h2>{contacts}</div>
           </div>
@@ -77,7 +89,7 @@ for i,lang in enumerate(langs):
                 if not news and not base:body+=f'<aside>{c[14]}<h3>{c[13]}</h3></aside>'
             if k==4:
                 desc=c[10]
-                body=f'<h3>{address}</h3><p>{desc}</p><aside>'+contacts.replace('</a>','</a><br>')+'</aside>'
+                body=f'<p>{desc}</p><aside>{contacts}</aside>'
             if 5<=k<15:
                 a,b,d=[r[i] for r in rows[(k-5)*5+2:(k-5)*5+5]]
                 desc=a+'. '+b
